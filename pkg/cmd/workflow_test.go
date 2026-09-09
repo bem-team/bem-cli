@@ -226,7 +226,7 @@ func TestWorkflowsCall(t *testing.T) {
 			"--api-key", "string",
 			"workflows", "call",
 			"--workflow-name", "workflowName",
-			"--input", "{batchFiles: {inputs: [{inputContent: inputContent, inputType: csv, itemReferenceID: itemReferenceID}]}, singleFile: {inputContent: inputContent, inputType: csv}}",
+			"--input", "{batchFiles: {inputs: [{inputContent: inputContent, inputType: csv, itemReferenceID: itemReferenceID, tag: tag}]}, singleFile: {inputContent: inputContent, inputType: csv}}",
 			"--wait=true",
 			"--bucket", "bucket",
 			"--call-reference-id", "callReferenceID",
@@ -244,7 +244,7 @@ func TestWorkflowsCall(t *testing.T) {
 			"--api-key", "string",
 			"workflows", "call",
 			"--workflow-name", "workflowName",
-			"--input.batch-files", "{inputs: [{inputContent: inputContent, inputType: csv, itemReferenceID: itemReferenceID}]}",
+			"--input.batch-files", "{inputs: [{inputContent: inputContent, inputType: csv, itemReferenceID: itemReferenceID, tag: tag}]}",
 			"--input.single-file", "{inputContent: inputContent, inputType: csv}",
 			"--wait=true",
 			"--bucket", "bucket",
@@ -262,6 +262,7 @@ func TestWorkflowsCall(t *testing.T) {
 			"      - inputContent: inputContent\n" +
 			"        inputType: csv\n" +
 			"        itemReferenceID: itemReferenceID\n" +
+			"        tag: tag\n" +
 			"  singleFile:\n" +
 			"    inputContent: inputContent\n" +
 			"    inputType: csv\n" +
