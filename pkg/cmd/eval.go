@@ -14,7 +14,7 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-var evalTriggerEvaluation = cli.Command{
+var evalTriggerEvaluation = requestflag.WithInnerFlags(cli.Command{
 	Name:    "trigger-evaluation",
 	Usage:   "**Queue evaluation jobs for a batch of transformations.**",
 	Suggest: true,
@@ -25,15 +25,37 @@ var evalTriggerEvaluation = cli.Command{
 			Required: true,
 			BodyPath: "transformationIDs",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "evaluation-function-version",
+			BodyPath: "evaluationFunctionVersion",
+		},
 		&requestflag.Flag[string]{
 			Name:     "evaluation-version",
-			Usage:    "Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the\nserver's default evaluation version is used.",
+			Usage:    "Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the\nserver's default evaluation version is used. Mutually exclusive with\n`evaluationFunctionVersion`.",
 			BodyPath: "evaluationVersion",
 		},
 	},
 	Action:          handleEvalTriggerEvaluation,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"evaluation-function-version": {
+		&requestflag.InnerFlag[string]{
+			Name:       "evaluation-function-version.id",
+			Usage:      "Unique identifier of function. Provide either id or name, not both.",
+			InnerField: "id",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "evaluation-function-version.name",
+			Usage:      "Name of function. Must be UNIQUE on a per-environment basis. Provide either id or name, not both.",
+			InnerField: "name",
+		},
+		&requestflag.InnerFlag[int64]{
+			Name:       "evaluation-function-version.version-num",
+			Usage:      "Version number of function.",
+			InnerField: "versionNum",
+		},
+	},
+})
 
 func handleEvalTriggerEvaluation(ctx context.Context, cmd *cli.Command) error {
 	client := bem.NewClient(getDefaultRequestOptions(cmd)...)
