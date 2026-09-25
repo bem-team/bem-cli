@@ -31,7 +31,7 @@ var evalTriggerEvaluation = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "evaluation-version",
-			Usage:    "Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the\nserver's default evaluation version is used. Mutually exclusive with\n`evaluationFunctionVersion`.",
+			Usage:    "Optional evaluation version (`0.1.0-gemini` or `0.2.0`). When omitted the\nserver's default evaluation version is used. Mutually exclusive with\n`evaluationFunctionVersion`.",
 			BodyPath: "evaluationVersion",
 		},
 	},

@@ -673,8 +673,8 @@ var functionsEstimateReviewRequirements = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "evaluation-version",
-			Usage:    `Optional evaluation version to filter evaluations by. Must be one of the supported versions. If not provided, defaults to "0.1.0-gemini".`,
-			Default:  "0.1.0-gemini",
+			Usage:    `Optional evaluation version to filter evaluations by. Must be one of the supported versions. If not provided, defaults to "0.2.0".`,
+			Default:  "0.2.0",
 			BodyPath: "evaluationVersion",
 		},
 		&requestflag.Flag[int64]{
