@@ -21,7 +21,6 @@ func TestFunctionsCreate(t *testing.T) {
 			"--enable-bounding-boxes=true",
 			"--output-schema", "{}",
 			"--output-schema-name", "outputSchemaName",
-			"--pre-count=true",
 			"--super-extract=true",
 			"--tabular-chunking-enabled=true",
 			"--tag", "string",
@@ -37,7 +36,6 @@ func TestFunctionsCreate(t *testing.T) {
 			"enableBoundingBoxes: true\n" +
 			"outputSchema: {}\n" +
 			"outputSchemaName: outputSchemaName\n" +
-			"preCount: true\n" +
 			"superExtract: true\n" +
 			"tabularChunkingEnabled: true\n" +
 			"tags:\n" +
@@ -77,7 +75,6 @@ func TestFunctionsUpdate(t *testing.T) {
 			"--function-name", "functionName",
 			"--output-schema", "{}",
 			"--output-schema-name", "outputSchemaName",
-			"--pre-count=true",
 			"--super-extract=true",
 			"--tabular-chunking-enabled=true",
 			"--tag", "string",
@@ -93,7 +90,6 @@ func TestFunctionsUpdate(t *testing.T) {
 			"functionName: functionName\n" +
 			"outputSchema: {}\n" +
 			"outputSchemaName: outputSchemaName\n" +
-			"preCount: true\n" +
 			"superExtract: true\n" +
 			"tabularChunkingEnabled: true\n" +
 			"tags:\n" +
