@@ -57,6 +57,11 @@ var functionsCreate = requestflag.WithInnerFlags(cli.Command{
 			BodyPath: "preCount",
 		},
 		&requestflag.Flag[bool]{
+			Name:     "super-extract",
+			Usage:    "Whether super extract is enabled. When true, a PDF of five or more pages is extracted in\npage chunks, and each chunk runs with context read from the whole document. A PDF too\nshort to split, an output schema with no top-level array field, any other file type, and\na function with `enableBoundingBoxes` set all extract on the standard path instead.",
+			BodyPath: "superExtract",
+		},
+		&requestflag.Flag[bool]{
 			Name:     "tabular-chunking-enabled",
 			Usage:    "Whether tabular chunking is enabled. When true, tables in CSV/Excel files are processed\nin row batches rather than all at once.",
 			BodyPath: "tabularChunkingEnabled",
@@ -323,6 +328,11 @@ var functionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			Name:     "pre-count",
 			Usage:    "Reducing the risk of the model stopping early on long documents.\nTrade-off: Increases total latency. Compatible with\n`enableBoundingBoxes`.",
 			BodyPath: "preCount",
+		},
+		&requestflag.Flag[bool]{
+			Name:     "super-extract",
+			Usage:    "Whether super extract is enabled. When true, a PDF of five or more pages is extracted in\npage chunks, and each chunk runs with context read from the whole document. A PDF too\nshort to split, an output schema with no top-level array field, any other file type, and\na function with `enableBoundingBoxes` set all extract on the standard path instead.",
+			BodyPath: "superExtract",
 		},
 		&requestflag.Flag[bool]{
 			Name:     "tabular-chunking-enabled",

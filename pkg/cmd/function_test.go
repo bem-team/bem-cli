@@ -22,6 +22,7 @@ func TestFunctionsCreate(t *testing.T) {
 			"--output-schema", "{}",
 			"--output-schema-name", "outputSchemaName",
 			"--pre-count=true",
+			"--super-extract=true",
 			"--tabular-chunking-enabled=true",
 			"--tag", "string",
 		)
@@ -37,6 +38,7 @@ func TestFunctionsCreate(t *testing.T) {
 			"outputSchema: {}\n" +
 			"outputSchemaName: outputSchemaName\n" +
 			"preCount: true\n" +
+			"superExtract: true\n" +
 			"tabularChunkingEnabled: true\n" +
 			"tags:\n" +
 			"  - string\n")
@@ -76,6 +78,7 @@ func TestFunctionsUpdate(t *testing.T) {
 			"--output-schema", "{}",
 			"--output-schema-name", "outputSchemaName",
 			"--pre-count=true",
+			"--super-extract=true",
 			"--tabular-chunking-enabled=true",
 			"--tag", "string",
 		)
@@ -91,6 +94,7 @@ func TestFunctionsUpdate(t *testing.T) {
 			"outputSchema: {}\n" +
 			"outputSchemaName: outputSchemaName\n" +
 			"preCount: true\n" +
+			"superExtract: true\n" +
 			"tabularChunkingEnabled: true\n" +
 			"tags:\n" +
 			"  - string\n")
