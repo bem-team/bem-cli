@@ -156,7 +156,7 @@ var functionsCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "evaluation-version",
-			Usage:    "Evaluation version to run (e.g. `0.1.0-gemini`). Required at create\ntime. Update bodies may omit this to leave the current version in\nplace.",
+			Usage:    "Deprecated. Accepted and ignored.",
 			BodyPath: "evaluationVersion",
 		},
 	},
@@ -424,7 +424,7 @@ var functionsUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "evaluation-version",
-			Usage:    "Evaluation version to run (e.g. `0.1.0-gemini`).",
+			Usage:    "Deprecated. Accepted and ignored.",
 			BodyPath: "evaluationVersion",
 		},
 	},
@@ -673,8 +673,7 @@ var functionsEstimateReviewRequirements = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "evaluation-version",
-			Usage:    `Optional evaluation version to filter evaluations by. Must be one of the supported versions. If not provided, defaults to "0.2.0".`,
-			Default:  "0.2.0",
+			Usage:    "Deprecated. Accepted and ignored.",
 			BodyPath: "evaluationVersion",
 		},
 		&requestflag.Flag[int64]{

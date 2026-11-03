@@ -21,7 +21,7 @@ var evalResultsRetrieveResults = cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "evaluation-version",
-			Usage:     "Optional evaluation version filter.",
+			Usage:     "Deprecated. Accepted and ignored.",
 			QueryPath: "evaluationVersion",
 		},
 		&requestflag.Flag[string]{

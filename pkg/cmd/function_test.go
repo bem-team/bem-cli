@@ -180,7 +180,7 @@ func TestFunctionsEstimateReviewRequirements(t *testing.T) {
 			"--function-name", "invoice-extractor",
 			"--confidence-level", "0",
 			"--confidence-method", "wald",
-			"--evaluation-version", "0.1.0-gemini",
+			"--evaluation-version", "evaluationVersion",
 			"--function-version-num", "2",
 			"--is-regression=true",
 			"--margin-of-error", "0.05",
@@ -197,7 +197,7 @@ func TestFunctionsEstimateReviewRequirements(t *testing.T) {
 			"confidenceLevels:\n" +
 			"  - 0\n" +
 			"confidenceMethod: wald\n" +
-			"evaluationVersion: 0.1.0-gemini\n" +
+			"evaluationVersion: evaluationVersion\n" +
 			"functionVersionNum: 2\n" +
 			"isRegression: true\n" +
 			"marginOfError: 0.05\n" +
