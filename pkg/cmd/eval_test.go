@@ -19,7 +19,6 @@ func TestEvalTriggerEvaluation(t *testing.T) {
 			"--transformation-id", "tr_01HXAB...",
 			"--transformation-id", "tr_01HXCD...",
 			"--evaluation-function-version", "{id: id, name: name, versionNum: 0}",
-			"--evaluation-version", "0.2.0",
 		)
 	})
 
@@ -37,7 +36,6 @@ func TestEvalTriggerEvaluation(t *testing.T) {
 			"--evaluation-function-version.id", "id",
 			"--evaluation-function-version.name", "name",
 			"--evaluation-function-version.version-num", "0",
-			"--evaluation-version", "0.2.0",
 		)
 	})
 
@@ -50,8 +48,7 @@ func TestEvalTriggerEvaluation(t *testing.T) {
 			"evaluationFunctionVersion:\n" +
 			"  id: id\n" +
 			"  name: name\n" +
-			"  versionNum: 0\n" +
-			"evaluationVersion: 0.2.0\n")
+			"  versionNum: 0\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
 			"--api-key", "string",

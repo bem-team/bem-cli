@@ -20,11 +20,6 @@ var evalResultsRetrieveResults = cli.Command{
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
-			Name:      "evaluation-version",
-			Usage:     "Deprecated. Accepted and ignored.",
-			QueryPath: "evaluationVersion",
-		},
-		&requestflag.Flag[string]{
 			Name:      "event-ids",
 			Usage:     "Comma-separated list of event KSUIDs to fetch results for. Between\n1 and 100 IDs per request. Mutually exclusive with\n`transformationIDs`.",
 			QueryPath: "eventIDs",

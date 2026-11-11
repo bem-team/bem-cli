@@ -29,11 +29,6 @@ var evalTriggerEvaluation = requestflag.WithInnerFlags(cli.Command{
 			Name:     "evaluation-function-version",
 			BodyPath: "evaluationFunctionVersion",
 		},
-		&requestflag.Flag[string]{
-			Name:     "evaluation-version",
-			Usage:    "Deprecated. Accepted and ignored.",
-			BodyPath: "evaluationVersion",
-		},
 	},
 	Action:          handleEvalTriggerEvaluation,
 	HideHelpCommand: true,

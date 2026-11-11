@@ -15,7 +15,6 @@ func TestEvalResultsRetrieveResults(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"eval:results", "retrieve-results",
-			"--evaluation-version", "evaluationVersion",
 			"--event-ids", "eventIDs",
 			"--transformation-ids", "transformationIDs",
 		)

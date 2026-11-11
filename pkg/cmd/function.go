@@ -154,11 +154,6 @@ var functionsCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Request-side render configuration. Carries the template document as\nbase64-encoded `.docx` bytes: the server validates them, stores the template,\nand derives the placeholder/style-id contract at create/update time, so\nclients never submit `placeholders` or `styleIds`. The response shape\n(`RenderConfig`) returns the derived contract.",
 			BodyPath: "renderConfig",
 		},
-		&requestflag.Flag[string]{
-			Name:     "evaluation-version",
-			Usage:    "Deprecated. Accepted and ignored.",
-			BodyPath: "evaluationVersion",
-		},
 	},
 	Action:          handleFunctionsCreate,
 	HideHelpCommand: true,
@@ -422,11 +417,6 @@ var functionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Request-side render configuration. Carries the template document as\nbase64-encoded `.docx` bytes: the server validates them, stores the template,\nand derives the placeholder/style-id contract at create/update time, so\nclients never submit `placeholders` or `styleIds`. The response shape\n(`RenderConfig`) returns the derived contract.",
 			BodyPath: "renderConfig",
 		},
-		&requestflag.Flag[string]{
-			Name:     "evaluation-version",
-			Usage:    "Deprecated. Accepted and ignored.",
-			BodyPath: "evaluationVersion",
-		},
 	},
 	Action:          handleFunctionsUpdate,
 	HideHelpCommand: true,
@@ -670,11 +660,6 @@ var functionsEstimateReviewRequirements = cli.Command{
 			Usage:    "Confidence interval calculation method (default \"wald\").\n\n- \"wald\": Normal approximation method (faster, standard)\n- \"wilson\": Wilson score interval (more robust for extreme rates)",
 			Default:  "wald",
 			BodyPath: "confidenceMethod",
-		},
-		&requestflag.Flag[string]{
-			Name:     "evaluation-version",
-			Usage:    "Deprecated. Accepted and ignored.",
-			BodyPath: "evaluationVersion",
 		},
 		&requestflag.Flag[int64]{
 			Name:     "function-version-num",
