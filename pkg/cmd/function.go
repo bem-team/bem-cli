@@ -154,6 +154,11 @@ var functionsCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Request-side render configuration. Carries the template document as\nbase64-encoded `.docx` bytes: the server validates them, stores the template,\nand derives the placeholder/style-id contract at create/update time, so\nclients never submit `placeholders` or `styleIds`. The response shape\n(`RenderConfig`) returns the derived contract.",
 			BodyPath: "renderConfig",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "write-memory-config",
+			Usage:    "The kind and kind version that a Write Memory function saves entries\nunder. The kind version must have no file rule, because a Write Memory\nfunction saves no file; a kind version with a file rule returns `400` with\n`MEMORY_KIND_REQUIRES_FILE`.",
+			BodyPath: "writeMemoryConfig",
+		},
 	},
 	Action:          handleFunctionsCreate,
 	HideHelpCommand: true,
@@ -249,6 +254,18 @@ var functionsCreate = requestflag.WithInnerFlags(cli.Command{
 		&requestflag.InnerFlag[map[string]any]{
 			Name:       "render-config.template",
 			InnerField: "template",
+		},
+	},
+	"write-memory-config": {
+		&requestflag.InnerFlag[string]{
+			Name:       "write-memory-config.kind-name",
+			Usage:      "Name of the kind. An unknown kind returns `400` with `MEMORY_KIND_NOT_FOUND`.",
+			InnerField: "kindName",
+		},
+		&requestflag.InnerFlag[int64]{
+			Name:       "write-memory-config.kind-version-num",
+			Usage:      "Number of the kind version, 1 or greater. An unknown version returns `400` with `MEMORY_KIND_VERSION_NOT_FOUND`.",
+			InnerField: "kindVersionNum",
 		},
 	},
 })
@@ -417,6 +434,11 @@ var functionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Request-side render configuration. Carries the template document as\nbase64-encoded `.docx` bytes: the server validates them, stores the template,\nand derives the placeholder/style-id contract at create/update time, so\nclients never submit `placeholders` or `styleIds`. The response shape\n(`RenderConfig`) returns the derived contract.",
 			BodyPath: "renderConfig",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "write-memory-config",
+			Usage:    "The kind and kind version that a Write Memory function saves entries\nunder. The kind version must have no file rule, because a Write Memory\nfunction saves no file; a kind version with a file rule returns `400` with\n`MEMORY_KIND_REQUIRES_FILE`.",
+			BodyPath: "writeMemoryConfig",
+		},
 	},
 	Action:          handleFunctionsUpdate,
 	HideHelpCommand: true,
@@ -512,6 +534,18 @@ var functionsUpdate = requestflag.WithInnerFlags(cli.Command{
 		&requestflag.InnerFlag[map[string]any]{
 			Name:       "render-config.template",
 			InnerField: "template",
+		},
+	},
+	"write-memory-config": {
+		&requestflag.InnerFlag[string]{
+			Name:       "write-memory-config.kind-name",
+			Usage:      "Name of the kind. An unknown kind returns `400` with `MEMORY_KIND_NOT_FOUND`.",
+			InnerField: "kindName",
+		},
+		&requestflag.InnerFlag[int64]{
+			Name:       "write-memory-config.kind-version-num",
+			Usage:      "Number of the kind version, 1 or greater. An unknown version returns `400` with `MEMORY_KIND_VERSION_NOT_FOUND`.",
+			InnerField: "kindVersionNum",
 		},
 	},
 })

@@ -347,6 +347,46 @@ func init() {
 				},
 			},
 			{
+				Name:     "structured-memory:buckets",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&structuredMemoryBucketsCreate,
+					&structuredMemoryBucketsRetrieve,
+					&structuredMemoryBucketsList,
+					&structuredMemoryBucketsDelete,
+				},
+			},
+			{
+				Name:     "structured-memory:kinds",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&structuredMemoryKindsCreate,
+					&structuredMemoryKindsList,
+				},
+			},
+			{
+				Name:     "structured-memory:kinds:versions",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&structuredMemoryKindsVersionsCreate,
+					&structuredMemoryKindsVersionsRetrieve,
+				},
+			},
+			{
+				Name:     "structured-memory:entries",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&structuredMemoryEntriesCreate,
+					&structuredMemoryEntriesRetrieve,
+					&structuredMemoryEntriesList,
+					&structuredMemoryEntriesDelete,
+				},
+			},
+			{
 				Name:            "@manpages",
 				Usage:           "Generate documentation for 'man'",
 				UsageText:       "bem @manpages [-o bem.1] [--gzip]",

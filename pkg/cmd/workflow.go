@@ -360,6 +360,11 @@ var workflowsCall = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Your reference ID for tracking this call.",
 			BodyPath: "callReferenceID",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "memory",
+			Usage:    "Structured Memory input: the selectors the workflow's Read Memory node\nreads (`read`) and the entry its Write Memory node saves (`write`).\nRequired when the workflow has either node, and refused when it has\nneither.",
+			BodyPath: "memory",
+		},
 		&requestflag.Flag[any]{
 			Name:     "metadata",
 			Usage:    "Arbitrary JSON object attached to this call. Stored on the call record and injected\ninto `transformedContent` under the reserved `_metadata` key (alongside `referenceID`).\nMust be a JSON object. Maximum size: 4 KB.",
@@ -379,6 +384,18 @@ var workflowsCall = requestflag.WithInnerFlags(cli.Command{
 			Name:       "input.single-file",
 			Usage:      "A single file input with base64-encoded content.\n\nWhen using the Bem CLI, use `@path/to/file` in the `inputContent` field to\nautomatically read and base64-encode the file:\n`--input.single-file '{\"inputContent\": \"@file.pdf\", \"inputType\": \"pdf\"}' --wait`",
 			InnerField: "singleFile",
+		},
+	},
+	"memory": {
+		&requestflag.InnerFlag[[]string]{
+			Name:       "memory.read",
+			Usage:      "1 to 10 selectors. Together they must resolve to at most 20 entries, or\nthe call returns `400` with `MEMORY_READ_LIMIT_EXCEEDED`. Every bucket and\nkind they name must exist.\n\nA call with a Read Memory node refuses video and `xlsx` input. When a\nselected entry holds a file, the call input must be one PDF or one image.",
+			InnerField: "read",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "memory.write",
+			Usage:      "The one entry the call's Write Memory node saves. The bucket must exist\nwhen the call is made. The save fails if a live entry of the function's\nkind already has the key in the bucket.",
+			InnerField: "write",
 		},
 	},
 })

@@ -27,7 +27,7 @@ var subscriptionsCreate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "type",
-			Usage:    "Type of subscription.",
+			Usage:    "Type of subscription. A `write_memory` subscription must target a Write Memory function, and it receives that function's `write_memory` events.",
 			Required: true,
 			BodyPath: "type",
 		},
@@ -138,7 +138,7 @@ var subscriptionsUpdate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "type",
-			Usage:    "Type of subscription.",
+			Usage:    "Type of subscription. A `write_memory` subscription must target a Write Memory function, and it receives that function's `write_memory` events.",
 			BodyPath: "type",
 		},
 		&requestflag.Flag[string]{

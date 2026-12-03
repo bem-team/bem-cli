@@ -230,6 +230,7 @@ func TestWorkflowsCall(t *testing.T) {
 			"--wait=true",
 			"--bucket", "bucket",
 			"--call-reference-id", "callReferenceID",
+			"--memory", "{read: [string], write: write}",
 			"--metadata", "{}",
 		)
 	})
@@ -249,6 +250,8 @@ func TestWorkflowsCall(t *testing.T) {
 			"--wait=true",
 			"--bucket", "bucket",
 			"--call-reference-id", "callReferenceID",
+			"--memory.read", "[string]",
+			"--memory.write", "write",
 			"--metadata", "{}",
 		)
 	})
@@ -268,6 +271,10 @@ func TestWorkflowsCall(t *testing.T) {
 			"    inputType: csv\n" +
 			"bucket: bucket\n" +
 			"callReferenceID: callReferenceID\n" +
+			"memory:\n" +
+			"  read:\n" +
+			"    - string\n" +
+			"  write: write\n" +
 			"metadata: {}\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
