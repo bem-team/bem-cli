@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.26.0](https://github.com/bem-team/bem-cli/compare/v0.25.0...v0.26.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **functions:** remove preCount
+
+### Features
+
+* a super extract toggle on extract functions ([5040e98](https://github.com/bem-team/bem-cli/commit/5040e98cdcf90450d5470de0d0d2a15babf94202))
+* **eval:** collapse evaluation to the 0.2.0 grader ([e3c731d](https://github.com/bem-team/bem-cli/commit/e3c731d69c538961efbcfc68e9fc70b8b1f7d41b))
+* **functions:** remove preCount ([d312df6](https://github.com/bem-team/bem-cli/commit/d312df6710898ca3cd7f9e7ad60cce1a702b296f))
+
+
+### Bug Fixes
+
+* **ci:** authenticate the Go SDK probe with a repo-specific extraheader ([567b7eb](https://github.com/bem-team/bem-cli/commit/567b7eb0163efb10c150ce33e267300095338c26))
+
+
+### Documentation
+
+* add the Structured Memory guide and reference ([448a38d](https://github.com/bem-team/bem-cli/commit/448a38d196f85409daf86d235d68a2935f347642))
+
 ## [0.25.0](https://github.com/bem-team/bem-cli/compare/v0.24.0...v0.25.0) (2026-08-19)
 
 
