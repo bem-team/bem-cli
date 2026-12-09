@@ -116,9 +116,14 @@ var structuredMemoryEntriesList = cli.Command{
 			Required:  true,
 			PathParam: "kindName",
 		},
+		&requestflag.Flag[string]{
+			Name:      "ending-before",
+			Usage:     "Cursor: return entries whose `key` sorts before this entry key.",
+			QueryPath: "endingBefore",
+		},
 		&requestflag.Flag[int64]{
 			Name:      "limit",
-			Usage:     "Maximum number of entries to return: 1 to 200. Default 50.",
+			Usage:     "Maximum number of entries to return: 1 to 100. Default 50.",
 			QueryPath: "limit",
 		},
 		&requestflag.Flag[string]{

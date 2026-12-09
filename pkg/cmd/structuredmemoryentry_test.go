@@ -91,6 +91,7 @@ func TestStructuredMemoryEntriesList(t *testing.T) {
 			"--max-items", "10",
 			"--bucket-key", "bucketKey",
 			"--kind-name", "kindName",
+			"--ending-before", "endingBefore",
 			"--limit", "0",
 			"--starting-after", "startingAfter",
 		)

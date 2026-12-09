@@ -54,9 +54,14 @@ var structuredMemoryKindsList = cli.Command{
 	Usage:   "List Memory Kinds",
 	Suggest: true,
 	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "ending-before",
+			Usage:     "Cursor: return kinds whose `name` sorts before this kind name.",
+			QueryPath: "endingBefore",
+		},
 		&requestflag.Flag[int64]{
 			Name:      "limit",
-			Usage:     "Maximum number of kinds to return: 1 to 200. Default 50.",
+			Usage:     "Maximum number of kinds to return: 1 to 100. Default 50.",
 			QueryPath: "limit",
 		},
 		&requestflag.Flag[string]{

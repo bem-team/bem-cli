@@ -70,6 +70,7 @@ func TestStructuredMemoryKindsList(t *testing.T) {
 			"--api-key", "string",
 			"structured-memory:kinds", "list",
 			"--max-items", "10",
+			"--ending-before", "endingBefore",
 			"--limit", "0",
 			"--starting-after", "startingAfter",
 		)

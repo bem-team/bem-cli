@@ -389,7 +389,7 @@ var workflowsCall = requestflag.WithInnerFlags(cli.Command{
 	"memory": {
 		&requestflag.InnerFlag[[]string]{
 			Name:       "memory.read",
-			Usage:      "1 to 10 selectors. Together they must resolve to at most 20 entries, or\nthe call returns `400` with `MEMORY_READ_LIMIT_EXCEEDED`. Every bucket and\nkind they name must exist.\n\nA call with a Read Memory node refuses video and `xlsx` input. When a\nselected entry holds a file, the call input must be one PDF or one image.",
+			Usage:      "1 to 10 selectors. Together they must resolve to at most 20 entries, and\nthe files of those entries must total at most 100 MB, or the call returns\n`400` with `MEMORY_READ_LIMIT_EXCEEDED`. Every bucket and kind they name\nmust exist.\n\nA call with a Read Memory node refuses video and `xlsx` input. When a\nselected entry holds a file, the call input must be one PDF or one image.",
 			InnerField: "read",
 		},
 		&requestflag.InnerFlag[string]{
