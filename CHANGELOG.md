@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.0](https://github.com/bem-team/bem-cli/compare/v0.26.0...v0.27.0) (2026-12-12)
+
+
+### Features
+
+* **memory:** limit the entry files of one call to 100 MB ([b481213](https://github.com/bem-team/bem-cli/commit/b48121334c4ec012f6824dc2fd88c5745a9e480a))
+
 ## [0.26.0](https://github.com/bem-team/bem-cli/compare/v0.25.0...v0.26.0) (2026-12-07)
 
 
